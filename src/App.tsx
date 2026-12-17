@@ -6,6 +6,9 @@ import skillnestImage from "./assets/skillnest.jpg";
 import pharmacyImage from "./assets/pharmacy.jpg";
 import finhubImage from "./assets/finhub.jpg";
 import jgeneratorImage from "./assets/jgenerator.jpg";
+import schoolFinanceImage from "./assets/schoolfinance.jpg";
+import restaurantImage from "./assets/restaurant.jpg";
+import carouselImage from "./assets/carousel.jpg";
 import "./App.css";
 
 const skillGroups = [
@@ -139,8 +142,74 @@ const projects = [
       "Built with Next.js App Router",
     ],
     github: "https://github.com/Jahan3988/j-generator",
-    demo: null,
+    demo: "https://j-generator.vercel.app",
     image: jgeneratorImage,
+  },
+  {
+    id: "schoolfinance",
+    title: "School Finance Management System",
+    description:
+      "A web-based school finance application for managing students, monthly fee vouchers, fee payments, receipts, and financial reports. Data access is protected by PostgreSQL Row Level Security and server-side authorization.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Supabase",
+      "PostgreSQL",
+      "React Hook Form",
+      "Zod",
+      "Recharts",
+    ],
+    features: [
+      "Student records with class and section filters",
+      "Monthly fee voucher generation with due dates",
+      "Full and partial payments with unique receipts",
+      "Dashboard for collected, pending, and overdue fees",
+      "Monthly, class-wise, and defaulters reports",
+      "Printable A4 fee challans and payment receipts",
+    ],
+    github:
+      "https://github.com/Jahan3988/school_finance_AlchemistDigitalSolution",
+    demo: null,
+    image: schoolFinanceImage,
+  },
+  {
+    id: "restaurant",
+    title: "Restaurant Mobile App",
+    description:
+      "A Flutter mobile app for a restaurant menu. Users can browse dishes by category, view dish details, add dishes, place orders, and view an order report.",
+    technologies: ["Flutter", "Dart", "Material UI"],
+    features: [
+      "Menu list with category filter",
+      "Dish cards with price, rating, and time",
+      "Add new dishes from the app",
+      "Cart with customer name and order confirmation",
+      "Order report screen",
+      "Animated gradient background",
+    ],
+    github: "https://github.com/Jahan3988/Restaurant_app",
+    demo: null,
+    image: restaurantImage,
+  },
+  {
+    id: "carousel",
+    title: "Circular Carousel App",
+    description:
+      "A Flutter photo app that shows images in a circular carousel. Users can rotate the carousel and capture, replace, or delete photos from the device.",
+    technologies: ["Flutter", "Dart", "image_picker"],
+    features: [
+      "Circular arrangement of photo thumbnails",
+      "Rotate left and right to change the selected photo",
+      "Capture a new photo with the camera",
+      "Replace the current photo from the gallery",
+      "Delete the current photo",
+      "Animated background preview of the selected photo",
+    ],
+    github: "https://github.com/Jahan3988/circular_carousel_app",
+    demo: null,
+    image: carouselImage,
   },
 ];
 
@@ -652,7 +721,7 @@ ${formData.message}
         >
           <div className="section-heading">
             <p className="eyebrow">03 — PROJECTS</p>
-            <h2>Featured projects.</h2>
+            <h2>Projects.</h2>
           </div>
 
           <div className="projects-grid">
