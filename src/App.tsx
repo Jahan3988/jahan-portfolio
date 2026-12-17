@@ -1,126 +1,192 @@
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { motion, AnimatePresence } from "framer-motion";
 import portraitImage from "./assets/Jahan.jpeg";
+import skillnestImage from "./assets/skillnest.jpg";
+import pharmacyImage from "./assets/pharmacy.jpg";
+import finhubImage from "./assets/finhub.jpg";
+import jgeneratorImage from "./assets/jgenerator.jpg";
 import "./App.css";
 
-const skills = [
-  "Python",
-  "Java",
-  "C++",
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React.js",
-  "Node.js",
-  "Flutter",
-  "React Native",
-  "Android Studio",
-  "MySQL",
-  "MongoDB",
-  "Git",
-  "GitHub",
-  "VS Code",
-  "Postman",
+const skillGroups = [
+  {
+    title: "Frontend Development",
+    items: [
+      "JavaScript",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "React Native",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    title: "Backend and Database",
+    items: [
+      "REST APIs",
+      "Server-side development",
+      "Node.js",
+      "Supabase",
+      "PostgreSQL",
+      "Database design and migrations",
+      "Authentication and authorization",
+    ],
+  },
+  {
+    title: "Mobile Development",
+    items: ["Flutter", "Dart", "Firebase"],
+  },
+  {
+    title: "Development Tools",
+    items: ["Git", "GitHub", "VS Code", "Cursor"],
+  },
 ];
 
 const projects = [
   {
-    number: "01",
-    title: "Restaurant_App",
-    category: "Flutter Mobile Application",
+    id: "skillnest",
+    title: "SkillNest – Training Academy Portal",
     description:
-      "A complete digital restaurant management system designed to simulate real restaurant operations, including menu browsing, ordering, kitchen workflow, reporting, revenue analytics, and professional PDF invoice generation.",
+      "A training academy management and learning portal designed to manage courses, batches, students, instructors, attendance, fees, and learning activities.",
     technologies: [
-      "Flutter",
-      "Dart",
-      "SharedPreferences",
-      "Firebase",
-      "JSON",
-      "PDF",
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Supabase Auth",
+      "Framer Motion",
+      "Zod",
+      "React Hook Form",
+      "Recharts",
     ],
     features: [
-      "Categorized menu with Meals, Desserts, Drinks, and Fast Food",
-      "Detailed food information including price, rating, preparation time, and images",
-      "Shopping cart and order confirmation",
-      "Kitchen Panel with pending, preparing, and completed statuses",
-      "Daily, monthly, and yearly reports",
-      "Dynamic revenue calculation and visual reporting",
-      "PDF invoices and full reports",
-      "Camera and gallery image handling",
-      "Animated gradient interface",
+      "Role-based admin, instructor, and student workspaces",
+      "Course builder with modules, lessons, and resources",
+      "Attendance, enrollment, and fee management",
+      "Assignments, quizzes, and certificates",
+      "Messaging, announcements, and notifications",
+      "Analytics dashboards with CSV and PDF reports",
     ],
+    github: "https://github.com/Jahan3988/SkillNest_Alchemistdigitalsolution",
+    demo: null,
+    image: skillnestImage,
   },
   {
-    number: "02",
-    title: "My_Wallet",
-    category: "Flutter Personal Finance Application",
+    id: "pharmacy",
+    title: "Smart Pharmacy Management System",
     description:
-      "A personal finance management application designed to help users track income and expenses, manage transactions, monitor financial activity, and understand their finances through visual analytics.",
+      "An intelligent pharmacy management platform for inventory, procurement, purchase orders, AI-powered invoice scanning, stock reconciliation, point-of-sale billing, customer returns, and stock alerts.",
     technologies: [
-      "Flutter",
-      "Dart",
-      "Hive",
-      "SharedPreferences",
-      "CRUD",
-      "Charts",
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Supabase",
+      "PostgreSQL",
+      "Gemini AI",
+      "Tailwind CSS",
     ],
     features: [
-      "Income and expense tracking",
-      "Dynamic wallet balance calculation",
-      "Transaction categories, notes, and dates",
-      "Add, edit, and delete transactions",
-      "All, Income, and Expense filtering",
-      "Activity Report for user actions",
-      "Income and expense analytics",
-      "Pie-chart financial visualization",
-      "Local database persistence",
-      "Reusable transaction and chart components",
+      "Role-based access for admins and cashiers",
+      "Inventory, batches, and stock movements",
+      "Purchase orders and supplier returns",
+      "Point-of-sale billing with receipts",
+      "Customer returns and credit notes",
+      "Expiry and low-stock alerts",
     ],
+    github:
+      "https://github.com/Jahan3988/smart-pharmacy-management-system_AlchemistDigitalSolution",
+    demo: null,
+    image: pharmacyImage,
+  },
+  {
+    id: "finhub",
+    title: "Automated Live Financial & Market Rates Hub",
+    description:
+      "A financial market data platform designed to collect, process, store, and display market rates, including gold, silver, currencies, petroleum, cryptocurrency, and stocks.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase",
+      "REST APIs",
+      "ETL",
+    ],
+    features: [
+      "Aggregated and normalized market observations",
+      "Source attribution and freshness tracking",
+      "Supabase PostgreSQL storage",
+      "Read-only market dashboard and charts",
+      "Calculators and ticker widget",
+      "Protected administrator console",
+    ],
+    github:
+      "https://github.com/Jahan3988/Automated-Live-Financial-Market-Rates-Hub_Alchemistdigitalsolution",
+    demo: null,
+    image: finhubImage,
+  },
+  {
+    id: "jgenerator",
+    title: "J-Generator",
+    description:
+      "A web-based project generation platform built with Next.js, React, and TypeScript. The repository currently presents the product concept and marketing site.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    features: [
+      "Product landing page and workflow presentation",
+      "Idea-to-software concept and templates",
+      "Responsive interface with theme toggle",
+      "Built with Next.js App Router",
+    ],
+    github: "https://github.com/Jahan3988/j-generator",
+    demo: null,
+    image: jgeneratorImage,
   },
 ];
 
 const experience = [
   {
-    period: "2024 – 2025",
-    company: "Bakhtar University",
-    position: "Library Officer",
+    period: "Current",
+    company: "Company name to be added",
+    position: "Software Engineering Intern",
     description:
-      "Managed book checkouts, assisted with research, coordinated library events, and maintained collections.",
+      "Current position. Responsibilities and achievements to be added once verified.",
+    current: true,
   },
   {
-    period: "2024 – 2025",
-    company: "Bakhtar High School",
-    position: "Database Administrator",
-    description:
-      "Managed and maintained school databases while ensuring data accuracy, security, and report generation.",
-  },
-  {
-    period: "2022",
-    company: "Mico Quebec Logistics Company",
-    position: "Data Entry Clerk",
-    description:
-      "Entered and maintained accurate data, processed documents, and coordinated data submission.",
-  },
-  {
-    period: "2018 – 2021",
-    company: "Etisalat Telecommunications Company",
-    position: "CCR",
-    description:
-      "Provided customer support for mobile services and handled billing issues and technical inquiries.",
-  },
-  {
-    period: "2016 – 2018",
+    period: "15/12/2016 – 20/12/2018",
     company: "Naveen Primary School",
     position: "Computer Instructor",
     description:
       "Taught basic computer skills to primary students, managed computer labs, and evaluated student performance.",
   },
   {
-    period: "2015 – 2017",
+    period: "20/10/2015 – 27/10/2017",
     company: "Mahtaab Learning Center",
     position: "English Instructor",
     description:
       "Taught English to students of various age groups, created lesson plans, and provided student support.",
+  },
+  {
+    period: "26/12/2018 – 01/04/2021",
+    company: "Etisalat Telecommunications Company",
+    position: "Customer Care Representative",
+    description:
+      "Provided customer support for mobile services and handled billing issues and technical inquiries.",
+  },
+  {
+    period: "05/01/2022 – 31/12/2022",
+    company: "Mico Quebec Logistics Company",
+    position: "Data Entry Clerk",
+    description:
+      "Entered and maintained accurate data, processed documents, and coordinated data submission.",
+  },
+  {
+    period: "21/04/2024 – 05/01/2025",
+    company: "Bakhtar University",
+    position: "Library Officer",
+    description:
+      "Managed book checkouts, assisted with research, coordinated library events, and maintained collections.",
   },
 ];
 
@@ -149,19 +215,9 @@ const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComp
 
 const STORAGE_KEY = "portfolio-inquiries";
 
-/*
- * EMAILJS CONFIGURATION
- *
- * These are your EmailJS credentials.
- *
- * You are using the DEFAULT EmailJS TEMPLATE,
- * so the code sends the standard variables:
- *
- * {{to_name}}
- * {{from_name}}
- * {{message}}
- * {{reply_to}}
- */
+const githubProfileUrl = "https://github.com/Jahan3988";
+const linkedinProfileUrl =
+  "https://www.linkedin.com/in/jahanzeb-khan-0b4718174";
 
 const emailjsConfig = {
   serviceId: "service_zmsjum2",
@@ -196,6 +252,10 @@ function App() {
     }>
   >([]);
 
+  const [selectedProject, setSelectedProject] = useState<
+    (typeof projects)[number] | null
+  >(null);
+
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
 
@@ -214,9 +274,7 @@ function App() {
         document.documentElement.scrollHeight - window.innerHeight;
 
       setScrollProgress(
-        maxScroll > 0
-          ? Math.min(window.scrollY / maxScroll, 1)
-          : 0
+        maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0
       );
     };
 
@@ -248,10 +306,7 @@ function App() {
 
     const updated = [inquiry, ...existing].slice(0, 10);
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updated)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 
     setSavedInquiries(updated);
   };
@@ -287,19 +342,8 @@ function App() {
       createdAt: new Date().toISOString(),
     };
 
-    /*
-     * Save the inquiry locally as before.
-     */
     saveInquiry(inquiry);
 
-    /*
-     * Put the service and project type inside the
-     * standard EmailJS {{message}} variable.
-     *
-     * This allows your DEFAULT EmailJS template
-     * to display everything without requiring
-     * custom template variables.
-     */
     const emailMessage = `
 Portfolio Inquiry
 
@@ -314,13 +358,6 @@ ${formData.message}
 `.trim();
 
     try {
-      /*
-       * Send using your EmailJS service,
-       * template and public key.
-       *
-       * These variable names match the DEFAULT
-       * EmailJS template.
-       */
       await emailjs.send(
         emailjsConfig.serviceId,
         emailjsConfig.templateId,
@@ -359,6 +396,11 @@ ${formData.message}
     });
   };
 
+  const fadeUp = {
+    hidden: { opacity: 0, y: 24 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <div
       className={`portfolio theme-${theme}`}
@@ -393,6 +435,13 @@ ${formData.message}
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
+          <a
+            href={githubProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
         </div>
 
         <button
@@ -419,69 +468,62 @@ ${formData.message}
           <div className="hero-glow hero-glow-one"></div>
           <div className="hero-glow hero-glow-two"></div>
 
-          <div className="hero-content">
-            <div className="hero-badge">
-              Warning: neural core online
-            </div>
+          <motion.div
+            className="hero-content"
+            initial="hidden"
+            animate="visible"
+            variants={fadeUp}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="hero-badge">Available for new builds</div>
 
-            <p className="eyebrow">
-              AI / SOFTWARE DEVELOPER
-            </p>
+            <p className="eyebrow">SOFTWARE ENGINEER</p>
 
             <h1 className="hero-name">
               <span>Jahanzeb Khan</span>
-              <small>Engineering creating the future</small>
+              <small>
+                Building practical full-stack web and mobile applications
+              </small>
             </h1>
 
             <p className="hero-description">
-              I build sharp digital systems where software, data,
-              and human intent converge into something that feels
-              one step ahead.
+              I am a Software Engineer with experience in frontend
+              development, backend development, database management, and
+              mobile application development. I build real-world full-stack
+              applications using JavaScript, TypeScript, React.js, Next.js,
+              Node.js, Supabase, PostgreSQL, Flutter, and React Native.
             </p>
 
             <div className="hero-actions">
               <a href="#projects" className="primary-button">
-                Enter the network
+                View projects
               </a>
 
               <a href="#contact" className="secondary-button">
-                Initiate contact
+                Contact me
+              </a>
+
+              <a
+                href={githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="secondary-button"
+              >
+                GitHub
               </a>
             </div>
 
-            <div className="hero-stats">
-              <div>
-                <strong>2+</strong>
-                <span>Years</span>
-              </div>
-
-              <div>
-                <strong>6+</strong>
-                <span>Projects</span>
-              </div>
-
-              <div>
-                <strong>100%</strong>
-                <span>Driven</span>
-              </div>
-            </div>
-
-            <div className="hero-telemetry" aria-label="Current system status">
+            <div className="hero-telemetry" aria-label="Current status">
               <span>SYS.STATUS</span>
-              <strong>AVAILABLE FOR NEW BUILDS</strong>
+              <strong>OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES</strong>
               <i />
             </div>
-
-            <div className="scroll-indicator">
-              <span></span>
-              Scroll to explore
-            </div>
-          </div>
+          </motion.div>
 
           <div className="hero-console" aria-hidden="true">
             <div className="console-topline">
-              <span>LIVE / 2026.09</span>
-              <span>JHK-001</span>
+              <span>LIVE / 2026</span>
+              <span>JK-001</span>
             </div>
             <div className="console-portrait">
               <img src={portraitImage} alt="" />
@@ -497,35 +539,40 @@ ${formData.message}
           </div>
         </section>
 
-        <section id="about" className="section about">
+        <motion.section
+          id="about"
+          className="section about"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
+        >
           <div className="section-heading">
             <p className="eyebrow">01 — ABOUT ME</p>
-            <h2>
-              Computer Science graduate. Software developer.
-            </h2>
+            <h2>Software Engineer and Computer Science graduate.</h2>
           </div>
 
           <div className="about-grid">
             <div className="about-text">
               <p>
-                I am a highly motivated Computer Science graduate
-                with strong foundations in solving technical
-                problems and full-stack development.
+                I am a highly motivated Computer Science graduate with
+                strong foundations in solving technical problems and
+                full-stack development.
               </p>
 
               <p>
-                I am passionate about coding, problem-solving, and
-                building scalable software solutions. My development
-                interests include mobile applications, web
-                development, databases, and modern software
-                technologies.
+                I am passionate about coding, problem-solving, and building
+                scalable software solutions. My development interests
+                include web development, mobile applications, databases,
+                and modern software technologies.
               </p>
 
               <p>
-                I am seeking opportunities where I can apply my
-                technical skills, contribute to real-world projects,
-                and continue growing within a dynamic development
-                environment.
+                I am currently working as a Software Engineering Intern and
+                seeking opportunities where I can apply my technical skills,
+                contribute to real-world projects, and continue growing
+                within a dynamic development environment.
               </p>
             </div>
 
@@ -540,56 +587,78 @@ ${formData.message}
 
               <div className="about-line"></div>
 
-              <div className="card-number">17+</div>
-              <p>Technical Skills & Tools</p>
+              <div className="card-number">03</div>
+              <p>Frontend, Backend, Database, and Mobile Skills</p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section
+        <motion.section
           id="skills"
           className="section skills-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
         >
           <div className="section-heading">
             <p className="eyebrow">02 — SKILLS</p>
             <h2>Technologies I work with.</h2>
           </div>
 
-          <div className="skills-grid">
-            {skills.map((skill) => (
-              <div className="skill-card" key={skill}>
-                {skill}
+          <div className="skills-groups">
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="skills-grid">
+                  {group.items.map((skill) => (
+                    <div className="skill-card" key={skill}>
+                      {skill}
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
-        <section
+        <motion.section
           id="projects"
           className="section projects-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
         >
           <div className="section-heading">
             <p className="eyebrow">03 — PROJECTS</p>
-            <h2>Selected work.</h2>
+            <h2>Featured projects.</h2>
           </div>
 
           <div className="projects-grid">
             {projects.map((project) => (
-              <article
+              <motion.article
                 className="project-card"
-                key={project.title}
+                key={project.id}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
               >
-                <div className="project-top">
-                  <span className="project-number">
-                    {project.number}
-                  </span>
-
-                  <span className="project-category">
-                    {project.category}
-                  </span>
+                <div className="project-thumbnail">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} thumbnail`}
+                  />
                 </div>
 
-                <h3>{project.title}</h3>
+                <div className="project-top">
+                  <span className="project-name">{project.title}</span>
+
+                  <span className="project-category">
+                    {project.technologies.slice(0, 3).join(" / ")}
+                  </span>
+                </div>
 
                 <p className="project-description">
                   {project.description}
@@ -598,7 +667,7 @@ ${formData.message}
                 <h4>Key Features</h4>
 
                 <div className="feature-list">
-                  {project.features.map((feature) => (
+                  {project.features.slice(0, 4).map((feature) => (
                     <div className="feature" key={feature}>
                       <span>+</span>
                       {feature}
@@ -610,19 +679,54 @@ ${formData.message}
 
                 <div className="technology-list">
                   {project.technologies.map((technology) => (
-                    <span key={technology}>
-                      {technology}
-                    </span>
+                    <span key={technology}>{technology}</span>
                   ))}
                 </div>
-              </article>
+
+                <div className="project-actions">
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="primary-button"
+                    >
+                      GitHub
+                    </a>
+                  ) : null}
+
+                  {project.demo ? (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="secondary-button"
+                    >
+                      Live Demo
+                    </a>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    View Details
+                  </button>
+                </div>
+              </motion.article>
             ))}
           </div>
-        </section>
+        </motion.section>
 
-        <section
+        <motion.section
           id="experience"
           className="section experience-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
         >
           <div className="section-heading">
             <p className="eyebrow">04 — EXPERIENCE</p>
@@ -632,17 +736,15 @@ ${formData.message}
           <div className="experience-list">
             {experience.map((item) => (
               <article
-                className="experience-item"
+                className={`experience-item${
+                  item.current ? " experience-current" : ""
+                }`}
                 key={`${item.company}-${item.position}`}
               >
-                <div className="experience-period">
-                  {item.period}
-                </div>
+                <div className="experience-period">{item.period}</div>
 
                 <div className="experience-content">
-                  <p className="experience-company">
-                    {item.company}
-                  </p>
+                  <p className="experience-company">{item.company}</p>
 
                   <h3>{item.position}</h3>
 
@@ -651,7 +753,7 @@ ${formData.message}
               </article>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <section className="section education-section">
           <div className="section-heading">
@@ -669,9 +771,7 @@ ${formData.message}
             <div className="education-card">
               <span>12th Grade</span>
               <h3>High School</h3>
-              <p>
-                Ghazi Mohammad Jan Khan High School
-              </p>
+              <p>Ghazi Mohammad Jan Khan High School</p>
             </div>
           </div>
         </section>
@@ -684,10 +784,7 @@ ${formData.message}
 
           <div className="languages-grid">
             {languages.map((language) => (
-              <div
-                className="language-card"
-                key={language.name}
-              >
+              <div className="language-card" key={language.name}>
                 <h3>{language.name}</h3>
                 <p>{language.level}</p>
               </div>
@@ -722,9 +819,14 @@ ${formData.message}
           </div>
         </section>
 
-        <section
+        <motion.section
           id="contact"
           className="section contact-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={fadeUp}
+          transition={{ duration: 0.5 }}
         >
           <div className="contact-content">
             <p className="eyebrow">08 — CONTACT</p>
@@ -736,15 +838,32 @@ ${formData.message}
             </h2>
 
             <p>
-              Share your goals, the kind of service you need, and
-              how you want to work together. I will get back to you
-              with the right next step.
+              Share your goals, the kind of service you need, and how you
+              want to work together. I will get back to you with the right
+              next step.
             </p>
 
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-            >
+            <div className="contact-links">
+              <a
+                href={githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="secondary-button"
+              >
+                GitHub
+              </a>
+
+              <a
+                href={linkedinProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="secondary-button"
+              >
+                LinkedIn
+              </a>
+            </div>
+
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <label>
                   Full Name
@@ -782,29 +901,12 @@ ${formData.message}
                     value={formData.service}
                     onChange={handleInputChange}
                   >
-                    <option>
-                      Web Development
-                    </option>
-
-                    <option>
-                      Mobile App Development
-                    </option>
-
-                    <option>
-                      UI/UX Design
-                    </option>
-
-                    <option>
-                      Database & Backend
-                    </option>
-
-                    <option>
-                      Consultation
-                    </option>
-
-                    <option>
-                      Other
-                    </option>
+                    <option>Web Development</option>
+                    <option>Mobile App Development</option>
+                    <option>UI/UX Design</option>
+                    <option>Database & Backend</option>
+                    <option>Consultation</option>
+                    <option>Other</option>
                   </select>
                 </label>
 
@@ -816,29 +918,12 @@ ${formData.message}
                     value={formData.projectType}
                     onChange={handleInputChange}
                   >
-                    <option>
-                      Business Website
-                    </option>
-
-                    <option>
-                      Portfolio Website
-                    </option>
-
-                    <option>
-                      Mobile Application
-                    </option>
-
-                    <option>
-                      E-commerce
-                    </option>
-
-                    <option>
-                      Dashboard / System
-                    </option>
-
-                    <option>
-                      Other
-                    </option>
+                    <option>Business Website</option>
+                    <option>Portfolio Website</option>
+                    <option>Mobile Application</option>
+                    <option>E-commerce</option>
+                    <option>Dashboard / System</option>
+                    <option>Other</option>
                   </select>
                 </label>
               </div>
@@ -862,13 +947,11 @@ ${formData.message}
                   className="primary-button submit-button"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting
-                    ? "Sending..."
-                    : "Send Inquiry"}
+                  {isSubmitting ? "Sending..." : "Send Inquiry"}
                 </button>
 
                 <a
-                  href="https://www.linkedin.com/in/jahanzeb-khan-0b4718174"
+                  href={linkedinProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="secondary-button"
@@ -876,18 +959,13 @@ ${formData.message}
                   LinkedIn
                 </a>
 
-                <a
-                  href="tel:+93780003988"
-                  className="primary-button"
-                >
+                <a href="tel:+93780003988" className="primary-button">
                   Call Me
                 </a>
               </div>
 
               {submitted ? (
-                <p className="success-message">
-                  {successMessage}
-                </p>
+                <p className="success-message">{successMessage}</p>
               ) : null}
             </form>
 
@@ -895,9 +973,7 @@ ${formData.message}
               <h3>Recent inquiries</h3>
 
               {savedInquiries.length === 0 ? (
-                <p className="empty-state">
-                  No inquiries saved yet.
-                </p>
+                <p className="empty-state">No inquiries saved yet.</p>
               ) : (
                 <div className="inquiry-list">
                   {savedInquiries.map((item, index) => (
@@ -910,9 +986,7 @@ ${formData.message}
                       <span>{item.service}</span>
 
                       <small>
-                        {new Date(
-                          item.createdAt
-                        ).toLocaleString()}
+                        {new Date(item.createdAt).toLocaleString()}
                       </small>
 
                       <p>{item.message}</p>
@@ -923,10 +997,7 @@ ${formData.message}
             </div>
 
             <div className="email-link-row">
-              <a
-                href={mailtoHref}
-                className="email-link"
-              >
+              <a href={mailtoHref} className="email-link">
                 Or email directly
               </a>
 
@@ -940,18 +1011,111 @@ ${formData.message}
               </a>
             </div>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <footer>
-        <p>
-          © 2026 Jahanzeb Khan. Built with React & TypeScript.
-        </p>
+        <p>© 2026 Jahanzeb Khan. Built with React & TypeScript.</p>
 
-        <a href="#home">
-          Back to top ↑
-        </a>
+        <div className="footer-links">
+          <a
+            href={githubProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href={linkedinProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        <a href="#home">Back to top ↑</a>
       </footer>
+
+      <AnimatePresence>
+        {selectedProject ? (
+          <motion.div
+            className="project-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              className="project-modal"
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="modal-close"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close details"
+              >
+                ×
+              </button>
+
+              <img
+                src={selectedProject.image}
+                alt={`${selectedProject.title} thumbnail`}
+              />
+
+              <h3>{selectedProject.title}</h3>
+
+              <p>{selectedProject.description}</p>
+
+              <h4>Key Features</h4>
+              <div className="feature-list">
+                {selectedProject.features.map((feature) => (
+                  <div className="feature" key={feature}>
+                    <span>+</span>
+                    {feature}
+                  </div>
+                ))}
+              </div>
+
+              <h4>Technologies</h4>
+              <div className="technology-list">
+                {selectedProject.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+
+              <div className="project-actions">
+                {selectedProject.github ? (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="primary-button"
+                  >
+                    GitHub
+                  </a>
+                ) : null}
+
+                {selectedProject.demo ? (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="secondary-button"
+                  >
+                    Live Demo
+                  </a>
+                ) : null}
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
