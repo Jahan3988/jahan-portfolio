@@ -257,6 +257,24 @@ function App() {
   >(null);
 
   useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedProject(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
 
     if (stored) {
@@ -1048,6 +1066,9 @@ ${formData.message}
           >
             <motion.div
               className="project-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 24, scale: 0.98 }}

@@ -368,5 +368,5 @@ body { background: var(--bg); }
 .project-modal img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
 .project-modal h3 { margin: 0 0 .5rem; font-size: 1.6rem; }
 .project-modal h4 { margin: 1.2rem 0 .5rem; color: var(--faint); font: .67rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .14em; }
-.modal-close { position: absolute; top: .8rem; right: 1rem; border: none; background: transparent; color: var(--ink); font-size: 1.8rem; cursor: pointer; line-height: 1; }
+.modal-close { position: absolute; top: .6rem; right: .8rem; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.6rem; cursor: pointer; line-height: 1; transition: border-color .2s, color .2s; } .modal-close:hover { border-color: var(--acid); color: var(--acid); }
 @media (max-width: 800px) { .project-thumbnail img { height: 160px; } .project-modal { padding: 1rem; } }
